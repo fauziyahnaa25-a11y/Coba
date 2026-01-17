@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url('cover.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Overlay transparan */
+    .overlay {
+      background: rgba(255, 255, 255, 0.75);
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .cover {
+      text-align: center;
+      color: #000;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .title {
+      font-size: 22px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .pengantin {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .date {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .kepada {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .nama-tamu {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 16px;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="cover">
+
+      <div class="title">Wedding Invitation</div>
+
+      <div class="pengantin">
+        Fauziyah & Arif
+      </div>
+
+      <div class="date">
+        Kamis, 3 April 2026
+      </div>
+
+      <div class="kepada">Welcome,</div>
+      <div class="nama-tamu" id="namaTamu">Tamu Undangan</div>
+
+      <button onclick="bukaUndangan()">Buka Undangan</button>
+
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="musik" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Ambil parameter nama dari URL
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get("nama");
+
+    if (nama) {
+      document.getElementById("namaTamu").innerText = decodeURIComponent(nama);
+    }
+
+    function bukaUndangan() {
+      const audio = document.getElementById("musik");
+      audio.play();
+
+      // Delay sedikit supaya audio mulai dulu
+      setTimeout(() => {
+        window.location.href = "https://theweddingoffauziyahandarif.my.canva.site/web-invitation";
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
